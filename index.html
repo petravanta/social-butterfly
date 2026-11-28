@@ -703,7 +703,7 @@ function personDrawer(id) {
     $('#pChat').onclick = () => logChat(id);
     $('#fuAdd').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target), what = f.get('what').trim(); if (!what) return;
       put('followUps', { id: uid(), person: id, what, due: f.get('due'), done: false }); commit(); personDrawer(id); };
-    $('#pDel').onclick = () => { if (!confirm(`Delete ${p.name} and their chats and follow-ups?`)) return;
+    $('#pDel').onclick = e => { const b = e.currentTarget; if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Tap again to delete ${p.name}, their chats and follow-ups`; return; }
       remove('people', id); doc.interactions.filter(i => i.person === id).forEach(i => remove('interactions', i.id));
       doc.followUps.filter(f => f.person === id).forEach(f => remove('followUps', f.id)); commit(); closeDrawer(); toast('Deleted'); };
   });
