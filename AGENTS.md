@@ -15,6 +15,7 @@ Follow the shared standards in https://github.com/petravanta/general/blob/main/S
   Settings hold `assessment`, `assessedAt`, `focus`, `quiz` (item id → 1 to 5) and `quizAt`. The open tab (`socialButterfly.tab`) is per device.
 - Notes about people are the most private data in the app family. There is no share export, and there should not be one that includes `people`, `interactions` or `followUps`.
 - Overlays go through `openDrawer()` / `closeDrawer()`, which handle Close, Esc and Back. Opening a drawer while the previous one's Back is still in flight is handled by `backPending`.
+- `exportToDrive()` saves a dated `Social Butterfly export YYYY-MM-DD.json` into `petravanta/Social Butterfly/` without turning sync on: it takes the shared token (or asks `GoogleToken.request` for one) and finds or makes the folders itself, or uses `store.folder()` when sync is connected. Its button carries `data-drive` so `DriveStore`'s renew-on-tap doesn't race it.
 - `?do=meet` (the manifest shortcut) opens the Just met someone form.
 
 Checked against General as of 2026-11-28

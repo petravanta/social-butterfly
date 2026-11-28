@@ -865,13 +865,47 @@ function renderMe() {
         <p class="note">Last checked ${fmtDay(doc.settings.assessedAt)}. Retake it every month or so to see what's changed.</p>` : '<p class="muted">Not assessed yet.</p>'}
       <div class="row"><button class="btn sm ${assessed() ? '' : 'primary'}" type="button" id="reassess">${assessed() ? 'Retake' : 'Start'} self-assessment</button>${assessed() ? '<button class="btn sm" type="button" id="focusBtn">Change focus</button>' : ''}</div></section>
     <section class="panel stack"><h3>Your data</h3><div id="drivePanel"></div>
-      <div class="row"><button class="btn sm" type="button" id="exp">Export backup</button><button class="btn sm" type="button" id="imp">Import backup</button></div>
+      <div class="row"><button class="btn sm" type="button" id="exp">Export backup</button><button class="btn sm" type="button" id="expDrive" data-drive="export">Save a copy to Google Drive</button><button class="btn sm" type="button" id="imp">Import backup</button></div>
       <p class="note">Everything you save stays in this browser and, if you connect it, in <b>Social Butterfly data.json</b> in your own Google Drive. Nothing goes to a server, and notes about people are never shared.</p></section>
   </div>`;
   $('#reassess').onclick = () => { if (assessed()) { setSettings({ assessment: {} }); } runAssessment(); };
   const fb = $('#focusBtn'); if (fb) fb.onclick = () => pickFocus(false);
   $('#exp').onclick = exportBackup; $('#imp').onclick = () => $('#backupIn').click();
+  $('#expDrive').onclick = e => exportToDrive(e.currentTarget);
   refreshDrivePanel();
+}
+// A dated copy of everything, as its own file in petravanta/Social Butterfly/ in the person's Drive, next to the synced
+// data file (STANDARDS.md, "Where it lives"). Works without turning sync on: it only asks Google for a token.
+const DRIVE_API = 'https://www.googleapis.com';
+async function driveFolderId(auth) {
+  if (store.known && store.live()) return store.folder();
+  const q = (name, parent) => encodeURIComponent(`name='${name.replace(/'/g, "\\'")}' and mimeType='application/vnd.google-apps.folder' and '${parent}' in parents and trashed=false`);
+  const find = async (name, parent) => {
+    const j = await (await fetch(`${DRIVE_API}/drive/v3/files?q=${q(name, parent)}&orderBy=createdTime&fields=files(id)`, { headers: auth })).json();
+    if (j.files && j.files[0]) return j.files[0].id;
+    const r = await fetch(`${DRIVE_API}/drive/v3/files?fields=id`, { method: 'POST', headers: { ...auth, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, mimeType: 'application/vnd.google-apps.folder', parents: [parent] }) });
+    if (!r.ok) throw { code: 'http', status: r.status };
+    return (await r.json()).id;
+  };
+  return find('Social Butterfly', await find('petravanta', 'root'));
+}
+async function exportToDrive(btn) {
+  if (!store.configured) return toast('Google Drive isn\u2019t available in this preview');
+  const label = btn.textContent; btn.disabled = true; btn.textContent = 'Saving to Drive…';
+  try {
+    let t = GoogleToken.get(lsGet('socialButterfly.drive.email') || GoogleToken.lastEmail);
+    if (!t) t = await GoogleToken.request({ clientId: GOOGLE_CLIENT_ID, hint: lsGet('socialButterfly.drive.email') || GoogleToken.lastEmail });
+    const auth = { Authorization: 'Bearer ' + t.token };
+    const dir = await driveFolderId(auth), name = `Social Butterfly export ${LocalDay.today()}.json`, b = 'sb' + Date.now();
+    const body = `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({ name, mimeType: 'application/json', parents: [dir] })}\r\n`
+      + `--${b}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(doc, null, 2)}\r\n--${b}--`;
+    const r = await fetch(`${DRIVE_API}/upload/drive/v3/files?uploadType=multipart&fields=id`, { method: 'POST', headers: { ...auth, 'Content-Type': 'multipart/related; boundary=' + b }, body });
+    if (!r.ok) throw { code: 'http', status: r.status };
+    toast(`Saved “${name}” to petravanta/Social Butterfly in your Drive`);
+  } catch (e) {
+    toast(e && e.code === 'offline' ? 'You\u2019re offline. Try again when you\u2019re back online.' : 'Couldn\u2019t save to Google Drive. Try again.');
+  } finally { btn.disabled = false; btn.textContent = label; }
 }
 function exportBackup() {
   const blob = new Blob([JSON.stringify(doc, null, 2)], { type: 'application/json' });

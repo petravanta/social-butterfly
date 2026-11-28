@@ -21,7 +21,7 @@ Get better with people. Social Butterfly asks what trips you up socially, then g
 
 ## Your data
 
-Everything stays in your browser, with optional sync to `petravanta/Social Butterfly/Social Butterfly data.json` in your own Google Drive. **Export backup** and **Import backup** are in *Me*. Notes about people are never shared or sent anywhere else.
+Everything stays in your browser, with optional sync to `petravanta/Social Butterfly/Social Butterfly data.json` in your own Google Drive. In *Me*, **Export backup** downloads a copy, **Save a copy to Google Drive** puts a dated `Social Butterfly export YYYY-MM-DD.json` in the same Drive folder (no sync needed), and **Import backup** merges a copy back in. Notes about people are never shared or sent anywhere else.
 
 ## Extending the app
 
