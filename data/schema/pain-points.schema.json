@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pain points",
+  "description": "Things that get in the way socially. The self-assessment scores each one, and tips, challenges and drills are tagged with their ids.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "statement",
+      "blurb"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Stable id. Saved data refers to it, so never rename or reuse it once shipped."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Short name shown in lists."
+      },
+      "statement": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Self-assessment statement the person rates from 1 (not me) to 5 (very me)."
+      },
+      "blurb": {
+        "type": "string",
+        "minLength": 1,
+        "description": "One-line description shown when picking focus areas."
+      }
+    }
+  }
+}

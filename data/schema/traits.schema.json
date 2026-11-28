@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Personality traits",
+  "description": "The factors of the Big Five and HEXACO models, with how to recognise and connect with each.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "model",
+      "letter",
+      "name",
+      "summary",
+      "high",
+      "low",
+      "connectHigh",
+      "connectLow",
+      "visibility",
+      "related"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Stable id. Saved data refers to it, so never rename or reuse it once shipped.",
+        "enum": [
+          "bf-o",
+          "bf-c",
+          "bf-e",
+          "bf-a",
+          "bf-n",
+          "hx-h",
+          "hx-e",
+          "hx-x",
+          "hx-a",
+          "hx-c",
+          "hx-o"
+        ]
+      },
+      "model": {
+        "type": "string",
+        "enum": [
+          "big-five",
+          "hexaco"
+        ],
+        "description": "Which model the factor belongs to."
+      },
+      "letter": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The factor's letter in its model's acronym."
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Factor name."
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What the factor measures."
+      },
+      "high": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What someone high on it is like."
+      },
+      "low": {
+        "type": "string",
+        "minLength": 1,
+        "description": "What someone low on it is like."
+      },
+      "connectHigh": {
+        "type": "string",
+        "minLength": 1,
+        "description": "How to connect with someone high on it."
+      },
+      "connectLow": {
+        "type": "string",
+        "minLength": 1,
+        "description": "How to connect with someone low on it."
+      },
+      "visibility": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "description": "How quickly the trait shows to a new acquaintance. Low-visibility traits need more observations before the app gives an estimate."
+      },
+      "related": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The closest factor in the other model, or null if there is none."
+      },
+      "why": {
+        "type": "string",
+        "description": "Optional note on what makes this factor different or hard to judge."
+      }
+    }
+  }
+}

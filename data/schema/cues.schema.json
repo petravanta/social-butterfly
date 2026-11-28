@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Observable cues",
+  "description": "Behaviours you can notice in someone, and how each one nudges trait estimates.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "text",
+      "effects"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Stable id. Saved data refers to it, so never rename or reuse it once shipped."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The cue, as the person would tick it after meeting someone."
+      },
+      "effects": {
+        "type": "object",
+        "description": "Trait id to nudge: positive for higher, negative for lower, between -1 and 1.",
+        "minProperties": 1,
+        "additionalProperties": false,
+        "properties": {
+          "bf-o": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for bf-o."
+          },
+          "bf-c": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for bf-c."
+          },
+          "bf-e": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for bf-e."
+          },
+          "bf-a": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for bf-a."
+          },
+          "bf-n": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for bf-n."
+          },
+          "hx-h": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-h."
+          },
+          "hx-e": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-e."
+          },
+          "hx-x": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-x."
+          },
+          "hx-a": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-a."
+          },
+          "hx-c": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-c."
+          },
+          "hx-o": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 1,
+            "description": "Nudge for hx-o."
+          }
+        }
+      }
+    }
+  }
+}

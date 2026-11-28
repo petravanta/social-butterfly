@@ -1,0 +1,14 @@
+[
+  { "id": "names", "name": "Forgetting names", "statement": "I forget people's names soon after I'm told them.", "blurb": "Names slip away a minute after the handshake." },
+  { "id": "details", "name": "Forgetting details", "statement": "I forget what people told me about themselves, so catching up feels like starting over.", "blurb": "Their job, their kid, their trip: gone by next time." },
+  { "id": "starting", "name": "Starting conversations", "statement": "I find it hard to start a conversation with someone I don't know.", "blurb": "The first line is the hardest part." },
+  { "id": "small-talk", "name": "Small talk", "statement": "Small talk feels pointless or fake, and I run out of things to say.", "blurb": "Weather chat drains you and stalls fast." },
+  { "id": "anxiety", "name": "Social anxiety", "statement": "I feel anxious before or during social situations, and it holds me back.", "blurb": "Nerves get loud before and during." },
+  { "id": "reading-cues", "name": "Reading cues", "statement": "I'm often unsure what people are feeling, or whether they want to keep talking.", "blurb": "Hard to tell if they're bored, keen or done." },
+  { "id": "exiting", "name": "Ending conversations", "statement": "I don't know how to leave a conversation gracefully, so I get stuck or bolt.", "blurb": "No smooth way out." },
+  { "id": "groups", "name": "Group settings", "statement": "In groups I struggle to get a word in or to follow the conversation.", "blurb": "Groups move fast and leave you outside." },
+  { "id": "oversharing", "name": "Over- or under-sharing", "statement": "I either say too much about myself or give so little that people can't connect.", "blurb": "Finding the right amount of you." },
+  { "id": "battery", "name": "Social battery", "statement": "Socialising wears me out quickly, and I don't recover well.", "blurb": "Running on empty after an hour." },
+  { "id": "follow-up", "name": "Keeping in touch", "statement": "I mean to follow up with people I've met, but I rarely do.", "blurb": "Good intentions, no second meeting." },
+  { "id": "conflict", "name": "Disagreement and conflict", "statement": "I avoid disagreeing, or disagreements turn tense quickly.", "blurb": "Friction feels risky." }
+]

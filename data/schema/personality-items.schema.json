@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Personality quiz items",
+  "description": "Statements rated 1 to 5 that score the person on each trait.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "trait",
+      "text",
+      "reverse",
+      "source"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$",
+        "description": "Stable id. Saved data refers to it, so never rename or reuse it once shipped."
+      },
+      "trait": {
+        "type": "string",
+        "enum": [
+          "bf-o",
+          "bf-c",
+          "bf-e",
+          "bf-a",
+          "bf-n",
+          "hx-h",
+          "hx-e",
+          "hx-x",
+          "hx-a",
+          "hx-c",
+          "hx-o"
+        ],
+        "description": "The trait this item scores."
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1,
+        "description": "The statement, in the first person."
+      },
+      "reverse": {
+        "type": "boolean",
+        "description": "True when agreeing means a lower score on the trait."
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "mini-ipip",
+          "app"
+        ],
+        "description": "mini-ipip: public-domain Mini-IPIP item (Donnellan et al., 2006). app: written for this app, not yet validated."
+      }
+    }
+  }
+}
